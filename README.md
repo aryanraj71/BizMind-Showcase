@@ -35,8 +35,8 @@ distributors, most of which keep their books in **Tally**. It reads a company's 
 them into explained analytics, forecasts, decisions and day-to-day sales and collections
 workflows. It is **live at [bizmind.online](https://bizmind.online)**, deployed on AWS.
 
-The product was called *BizzMind* while it was being built, which is why this repository keeps
-that name. It is now **BizMind**, with a new logo and an emerald-and-gold look.
+The product was called *BizzMind* while it was being built. It is now **BizMind**, with a new
+logo and an emerald-and-gold look.
 
 The product has four parts that share one API:
 
