@@ -1,8 +1,8 @@
-# BizzMind: architecture
+# BizMind: architecture
 
 [← Back to README](../README.md)
 
-A high-level view of how BizzMind is put together and why. It shows design choices, not
+A high-level view of how BizMind is put together and why. It shows design choices, not
 implementation. No source code is included.
 
 ---
@@ -31,7 +31,8 @@ flowchart LR
     REP & SM --> EXT
     CUST --> PUB
 
-    WEB & MOB & EXT & PUB --> NGINX["nginx<br/>one origin"]
+    WEB & MOB & EXT & PUB --> CADDY["Caddy<br/>HTTPS"]
+    CADDY --> NGINX["nginx<br/>one origin"]
     NGINX --> API["FastAPI<br/>REST /api/v1"]
     API --> DB[("PostgreSQL")]
     API --> FILES[("File storage<br/>attachments · photos")]
@@ -39,14 +40,17 @@ flowchart LR
     API -.-> WA["WhatsApp<br/>(extension or provider)"]
     API -.-> PAY["Payment gateway<br/>(when configured)"]
     API -.-> PUSH["Push notifications<br/>(when configured)"]
+    API -.-> LLM["Language model<br/>(wording only, optional)"]
     TALLY["Customer's Tally<br/>on an office PC"] -->|"bridge push"| API
+    API -->|"direct pull, when reachable"| TALLY
 ```
 
 - **One API for every client.** The web app, the phone, the extension and the public pages
   all use the same versioned REST API. Business logic lives on the server, so the mobile app
   *computes nothing*.
-- **One origin.** In production, nginx serves the web app and forwards `/api` to the API
-  container, so the browser sees a single origin and needs no CORS setup.
+- **One origin.** In production, Caddy terminates HTTPS and nginx serves the web app and
+  forwards `/api` to the API container, so the browser sees a single origin and needs no CORS
+  setup.
 - **Outbound channels stay off until configured.** Without configuration, nothing is sent,
   and the outbox records "not sent" instead of a false "sent".
 
@@ -85,7 +89,7 @@ flowchart LR
     A["Analytics · forecasting ·<br/>decisions · assistant"] --> I{{"Business-data<br/>interface"}}
     I --> D["Demo data<br/>(generated)"]
     I --> C["CSV import<br/>(dry run, then apply)"]
-    I --> T["Tally<br/>(bridge push · in progress)"]
+    I --> T["Tally<br/>(bridge push or direct pull)"]
 ```
 
 All business data reaches the analytics layer through one interface with a fixed column
@@ -96,9 +100,25 @@ fails loudly.
 ### 3.2 Narration that can't invent numbers
 
 The narration layer only receives results that were already computed and authorised, and
-decides how to word them. It has no database access and no tools of its own. Swapping the
-deterministic wording for a live language model could change *the wording*, but never a
-figure.
+decides how to word them. It has no database access and no tools of its own.
+
+```mermaid
+flowchart LR
+    R["Computed, authorised<br/>result"] --> M{"Live model<br/>configured?"}
+    M -->|"no"| T["Template wording"]
+    M -->|"yes"| L["Model rewords it"]
+    L --> C{"Every number in the<br/>wording is in the input?"}
+    C -->|"yes"| OUT["Answer"]
+    C -->|"no, or error, or timeout"| T
+    T --> OUT
+```
+
+The production server words answers with a live model through Groq. Every number in what the
+model returns has to appear in the input (or be a display rounding of one), and a question
+may only be routed to a tool on the list. Anything else, and any network error or timeout,
+falls back to the template answer. A model can change *the wording*, never a figure. Logs
+record what failed and how long it took, never the prompt or the output, because those carry
+customer names and amounts.
 
 ### 3.3 Tenant isolation in one central place
 
@@ -141,8 +161,8 @@ flowchart LR
 - **Free text never becomes a query.** A question selects a capability, not a statement.
 - **Refusing is a feature.** A confident answer to a misheard question looks exactly like a
   correct one, so unknown questions are declined.
-- **No API key needed.** Routing and wording are deterministic. A live-model provider is an
-  interface for later, not a dependency.
+- **No API key needed.** Routing and wording work deterministically. A live model improves
+  the wording where one is configured, and the product never depends on it.
 
 ## 5. The dealer–distributor monthly cycle
 
@@ -180,11 +200,37 @@ promise settlement, quote and projection deadlines, the email outbox, Tally sync
 roll-up). Each job runs **per company, in that company's time zone, once**: a lease stops two
 workers from running the same job. Administrators can see the jobs in the platform console.
 
-## 7. Security principles
+## 7. Deployment
+
+```mermaid
+flowchart LR
+    DEV["Push or pull request"] --> CI["GitHub Actions<br/>backend tests · frontend lint, tests, build"]
+    CI --> MAIN["main"]
+    MAIN -->|"Deploy to production<br/>(started by hand)"| ROLE["Deploy-only AWS role<br/>via GitHub OIDC"]
+    ROLE --> EC2["EC2 instance<br/>Docker Compose"]
+    EC2 --> STACK["Caddy (HTTPS) · nginx · API · scheduler · PostgreSQL · backup"]
+    STACK -.->|"nightly, off-site"| S3[("S3 backups")]
+```
+
+- **Tests on every change.** Every push to `main` and every pull request runs the backend
+  tests and the frontend lint, tests and production build.
+- **Deploys are deliberate.** A push never deploys. Production is updated only when someone
+  starts *Deploy to production*, which signs in to a deploy-only AWS role with GitHub's OIDC
+  token, so no long-lived AWS key is stored in GitHub.
+- **One small server.** The whole stack runs as one Compose project on a single EC2
+  instance, with a memory guard that keeps heavy analytics from starving the API.
+- **Backups leave the machine.** The nightly dump keeps daily and weekly copies and runs a
+  weekly restore drill; the AWS deploy sends copies to S3.
+
+## 8. Security principles
 
 - Access tokens with rotating refresh tokens. Logout, password change and "sign out
   everywhere" revoke them.
-- Sign-in attempt limits, a password policy, and optional TOTP two-step sign-in.
+- Sign-in attempt limits, a password policy, and optional TOTP two-step sign-in, with
+  *trust this browser* so a trusted browser isn't asked every time.
+- Password reset by a single-use link that expires in 30 minutes; only its hash is stored.
+- No password lives in the code. The platform account's first password comes from the
+  environment or is generated once, and only bcrypt hashes are kept.
 - Stored integration credentials are encrypted. Public action and ingest keys are stored
   hashed and shown once.
 - Public endpoints never contain a company identifier, so writing to another company through
@@ -192,7 +238,7 @@ workers from running the same job. Administrators can see the jobs in the platfo
 - Support access requires consent, expires, and is read-only.
 - A production configuration guard refuses to start with unsafe defaults.
 
-## 8. Quality & engineering workflow
+## 9. Quality & engineering workflow
 
 ```mermaid
 flowchart LR
@@ -209,15 +255,16 @@ Every milestone has to pass:
 
 | Gate | What it checks |
 | --- | --- |
-| **pytest** (2,400+ tests) | API, services, permissions, tenant isolation, an end-to-end business story with a fake mail server and a frozen clock |
-| **Vitest** (700+ tests) | Components, hooks, formatting, translation completeness |
+| **pytest** (2,650+ tests) | API, services, permissions, tenant isolation, an end-to-end business story with a fake mail server and a frozen clock |
+| **Vitest** (880+ tests) | Components, hooks, formatting, translation completeness |
 | **TypeScript + lint** | No type errors; lint errors kept at zero |
 | **Migrations** | A single head, and a full up/down round-trip from an empty database |
-| **Browser smoke** (200+ checks) | Drives the real app in a browser: signs in, waits for real data, drills into charts, checks the mobile layout |
-| **Flutter** | `flutter analyze` clean, Flutter tests passing |
+| **Browser smoke** | Drives the real app in a browser: signs in, waits for real data, drills into charts, checks the mobile layout |
+| **Flutter** (212 tests) | `flutter analyze` clean, Flutter tests passing |
 
-Every non-obvious choice is written up as a numbered decision (280+ so far), which keeps the
-design reviewable after the fact.
+The backend tests and the frontend lint, tests and build also run in CI on every push and
+pull request. Every non-obvious choice was written up as a numbered decision (288 during the
+build), which keeps the design reviewable after the fact.
 
 ---
 

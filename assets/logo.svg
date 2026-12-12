@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>BizMind</title>
+  <!-- The BizMind mark: a lowercase b whose bowl is a lens holding a rising
+       line that ends in gold: looking into the business and seeing growth.
+       The tile is the brand emerald, brand-600 in index.css; the gold is lighter
+       than the UI accent so it holds its contrast on the tile. The b is drawn
+       on a 100-unit grid and centred on the tile by its bounding box. -->
+  <rect width="48" height="48" rx="12" fill="#047857"/>
+  <g transform="translate(6.32 7.34) scale(0.34)" fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 8V90" stroke-width="9"/>
+    <circle cx="52" cy="62" r="28" stroke-width="9"/>
+    <path d="M38 74L47 65L55 70L64 53" stroke-width="6"/>
+    <circle cx="64" cy="53" r="6" fill="#F2C46D" stroke="none"/>
+  </g>
+</svg>

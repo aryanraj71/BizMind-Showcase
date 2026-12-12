@@ -2,13 +2,14 @@
 
 [← Back to README](../README.md)
 
-Screens from the BizzMind web app running locally. **All data is generated demo data** for
-fictional companies ("Demo Power Systems", a CCTV power-supply maker that sells through
-distributors). No real customer, company or person is shown.
+Screens from the BizMind web app (December 2026), running locally with the demo company.
+**All data is generated demo data** for a fictional company ("Demo Power Systems", a CCTV
+power-supply maker that sells through distributors). No real customer, company or person is
+shown.
 
 ---
 
-## Landing page
+## Website
 
 <img src="../assets/screenshots/01-landing.jpg" alt="Landing page hero with the Three.js thread figure" />
 
@@ -27,21 +28,23 @@ distributors). No real customer, company or person is shown.
 <img src="../assets/screenshots/02-overview.jpg" alt="Overview dashboard" />
 
 *KPIs against the previous period, each with an explanation of how it's calculated, and a
-summary of AI insights that need attention.*
+summary of AI insights that need attention. The rail on the left picks the area; the tabs
+along the top pick the screen.*
 
 ### Ask BizMind
 
 <img src="../assets/screenshots/03-copilot.jpg" alt="Ask BizMind copilot" />
 
-*A plain-language question answered from the books, with the figures and where they came
-from.*
+*A plain-language question answered from the books: overdue receivables ranked by weighted
+ageing, with the figures and where they came from.*
 
 ### Predictive intelligence
 
 <img src="../assets/screenshots/04-predictions.jpg" alt="Predictive intelligence" />
 
-*Sales forecast, customer-decline risk, missed reorders, stock-out risk, anomalies and the
-13-week cash view, each stating its method and limits.*
+*The sales forecast with its 80% range, and how accurate it has been: backtested error
+against a seasonal-naive baseline. Customer-decline risk, missed reorders, stock-out risk,
+anomalies and the 13-week cash view sit in the tabs above.*
 
 ### Root-cause analysis
 
@@ -54,8 +57,8 @@ Presented as contributions, not causes.*
 
 <img src="../assets/screenshots/11-decision-center.jpg" alt="Decision Center" />
 
-*Prioritised problems with the amount at stake, why each matters, how the estimate is
-calculated, and a recommended action.*
+*Prioritised problems with the amount at stake, why each matters, and a recommended action
+that becomes a task.*
 
 ### What-if simulator
 
@@ -78,9 +81,22 @@ territories.*
 *Receivables to chase, with call, WhatsApp, email, statement, dispute, promise and snooze
 actions on each account.*
 
+### Management
+
+<img src="../assets/screenshots/14-management.jpg" alt="Management dashboard" />
+
+*The company projection by product and month, ahead of the planning lock.*
+
 ---
 
 ## Sales workspace
+
+### Today
+
+<img src="../assets/screenshots/15-today.jpg" alt="Today page for the sales team" />
+
+*Where the Sales workspace opens: the common jobs one click away, and what is waiting for
+this person, such as prices to approve, late visits and quotes still with a distributor.*
 
 ### Pipeline
 
@@ -107,19 +123,6 @@ distributor before they go out.*
 
 *What the factory makes, product by product and month by month, as the distributors agreed
 it, before Planning locks it.*
-
-### Management
-
-<img src="../assets/screenshots/14-management.jpg" alt="Management dashboard" />
-
-*The company projection by product and month, plan accuracy, top buyers and where sales come
-from.*
-
----
-
-## Dark mode
-
-<img src="../assets/screenshots/15-overview-dark.jpg" alt="Overview in dark mode" />
 
 ---
 

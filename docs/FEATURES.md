@@ -1,8 +1,8 @@
-# BizzMind: feature catalogue
+# BizMind: feature catalogue
 
 [← Back to README](../README.md)
 
-This page describes **what BizzMind does**, not how it is implemented. Status markers:
+This page describes **what BizMind does**, not how it is implemented. Status markers:
 
 | Marker | Meaning |
 | :---: | --- |
@@ -11,8 +11,8 @@ This page describes **what BizzMind does**, not how it is implemented. Status ma
 | ⚪ | Designed only: the integration point exists, the capability is not built |
 
 The product is split into two workspaces with a switch between them. **Insights** holds the
-analytics and intelligence. **Sales** holds the CRM and the field. Each role gets its own
-landing page.
+analytics and intelligence. **Sales** holds the CRM and the field. A slim rail picks the area
+and a row of section tabs picks the screen within it. Each role gets its own landing page.
 
 ---
 
@@ -30,7 +30,8 @@ landing page.
 10. [Platform, security & compliance](#10-platform-security--compliance)
 11. [Mobile app](#11-mobile-app)
 12. [WhatsApp Customer 360 extension](#12-whatsapp-customer-360-extension)
-13. [Landing page](#13-landing-page)
+13. [Website & landing page](#13-website--landing-page)
+14. [Look and feel](#14-look-and-feel)
 
 ---
 
@@ -81,8 +82,8 @@ Every prediction states its method and its limits on screen.
 | Plain-language questions | Matches a question to one of a fixed list of read-only analytics tools: sales summary, why a figure changed, who owes money, what's running out, promises, disputes, collections against target, cash, and more | ✅ |
 | Safe by design | Free text never becomes a database query. The worst a hostile question can do is pick the wrong read-only report, and only one the user could already open | ✅ |
 | Explicit refusal | A question it can't place is declined, with a list of what it *can* answer. It doesn't guess | ✅ |
-| Works offline | Runs on deterministic routing and wording, with no API key and no network | ✅ |
-| Live LLM wording | Interface designed. An LLM would only reword results that were already computed, with every number checked against the input | ⚪ |
+| Works without a model | Runs on deterministic routing and wording, with no API key and no network | ✅ |
+| Live model wording | On the production server a language model (through Groq) rewords results that were already computed. Any wording with a number that isn't in the input, or a tool that isn't on the list, is discarded and the template answer is used. Failures and timeouts fall back the same way | ✅ |
 
 ## 5. Collections & receivables
 
@@ -152,10 +153,12 @@ directly never sees it.
 
 | Feature | Description | Status |
 | --- | --- | :---: |
-| Data source per company | Each company chooses demo, Tally or CSV, with a sync interval and a run log in the platform console | ✅ |
+| Data source per company | Each company chooses demo, Tally (direct or bridge) or CSV, with a sync interval and a run log in the platform console | ✅ |
 | CSV import | Upload, see a report of what *would* happen, then apply. Includes templates, a reason for each rejected row, and safe re-upload | ✅ |
 | Tally bridge | When the server can't reach a customer's Tally (the usual case), their machine pushes data to the server using a per-company key | ✅ |
-| Tally parser | The XML request builder and reconcilers are built. The parser is waiting on a recorded capture from a real Tally rather than guessed XML | 🟡 |
+| Capture and push script | One file for the Tally PC that needs only Python. It sends Tally export requests only (anything else is refused before the socket opens), keeps a local copy, then pushes with the company's key. A test sends its requests through the real server routes | ✅ |
+| Tally parser | Built and verified against a recorded capture from a real TallyPrime company, not guessed XML. The capture itself stays private | ✅ |
+| Live sync with a customer | The first pilot on a real company's books is still to come | 🟡 |
 | Demo data generator | Generates years of realistic trading history for fictional businesses, with seasonality, trends, dead stock and overdue accounts. A validator checks the data is neither too flat nor too extreme | ✅ |
 
 ## 10. Platform, security & compliance
@@ -168,8 +171,13 @@ directly never sees it.
 | Support access | Consented, expiring, read-only. The only way support can see a company's data | ✅ |
 | Audit log | Who changed what, for people, permissions and settings. Credentials are never stored in it | ✅ |
 | Sign-in security | Attempt limits, revocable and rotating tokens, a password policy, and optional TOTP two-step sign-in that a company can require for administrators | ✅ |
+| Trusted browsers | *Trust this browser* at the two-step code. Trusted browsers are listed under Account and can be signed out one by one | ✅ |
+| Password reset | *Forgot password?* emails a single-use link valid for 30 minutes. Only its hash is stored, and a reset ends every session | ✅ |
+| Platform account | Its password is never in the code: it comes from the environment or is generated once, and only a bcrypt hash is kept. Passwords that were ever published are refused | ✅ |
+| Demo access | Six-digit codes made in the console open the demo company with no password. A code session can switch between demo accounts but cannot change passwords, two-step settings or logins | ✅ |
 | Privacy (DPDP Act 2023) | Consent per person and channel, export of one person's data, two-step erasure, optional automatic removal of lost leads | ✅ |
-| Backups | Nightly dump with daily and weekly retention and a weekly restore drill. Scripts are tested; the backup container is not yet run in production | 🟡 |
+| Deployment | Live on AWS: Docker Compose on EC2 behind Caddy (HTTPS) and nginx. Tests run on every push and pull request, and production is deployed by hand through GitHub Actions with a deploy-only role | ✅ |
+| Backups | Nightly dump with daily and weekly retention and a weekly restore drill, with off-site copies on S3 set up by the AWS deploy. The scripts are tested | ✅ |
 | Scheduler | Timed jobs run once per company, with a lease that prevents double runs | ✅ |
 | Languages | Per-person language setting, English and Hindi catalogues, and a test that fails if a Hindi string is missing | ✅ |
 
@@ -191,18 +199,36 @@ and its menu shows only what the server says the person may open.
 
 A Chrome (Manifest V3) extension, currently a **prototype** 🟡.
 
-- Shows the BizzMind account behind the WhatsApp Web chat you have open: balance, overdue
+- Shows the BizMind account behind the WhatsApp Web chat you have open: balance, overdue
   amount, credit position, risk and a trend view.
-- Can send follow-ups queued in BizzMind when the company enables it.
+- Can send follow-ups queued in BizMind when the company enables it.
 - Never reads chat contents.
+- Talks to whichever BizMind server it is pointed at, including the live one.
 
-## 13. Landing page
+## 13. Website & landing page
 
-- A Three.js "thread figure" (a head drawn in threads, with the brain highlighted), driven by
-  scrolling.
-- Reduced-motion and no-WebGL fallbacks, accessibility checks, and frame-time profiling
-  across screen widths.
-- Login opens in place over the figure.
+| Feature | Description | Status |
+| --- | --- | :---: |
+| Landing page | A Three.js "thread figure" (a head drawn in threads, with the brain highlighted), *a day at the desk* on a laptop, the four steps from enquiry to decision, and every module grouped before and after the sale. Reduced-motion and no-WebGL fallbacks | ✅ |
+| Book a demo | A live calendar of free slots, computed from the weekdays, hours and notice period set in the console. Two visitors can't take the same slot. Each booking is emailed to the team, and the console says plainly when nobody was told | ✅ |
+| Pricing | Plans, discounts and launch offers edited in the platform console and shown on the website | ✅ |
+| Visitor analytics | Visits to the website, counted in the platform console | ✅ |
+| Login in place | Login and demo login open over the landing page | ✅ |
+
+## 14. Look and feel
+
+- **The BizMind mark**: a green tile with a gold dot, used across the web app, the extension,
+  the mobile app and the customer statement PDF.
+- **Emerald and gold** palette and **Poppins** type throughout.
+- **A reel-style app shell**: a workspace switch and section tabs in place of a long sidebar,
+  page transitions, titles that reveal and figures that count up. All of it switches off
+  under the reduced-motion setting. The signed-in app is light only; the website and platform
+  console follow the light, dark or system theme a person picks.
+- **Page guides**: *How does this page work?* opens a few numbered steps on screens a new
+  person would otherwise need training for, and *What do these words mean?* explains the
+  statuses.
+- **A step road** on dealer quotes, dealer orders and visit sheets, with one sentence saying
+  who moves next.
 
 ---
 

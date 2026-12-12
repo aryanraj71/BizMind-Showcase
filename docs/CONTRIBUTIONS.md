@@ -2,11 +2,11 @@
 
 [← Back to README](../README.md)
 
-BizzMind is built by a small team. This page lists **my own work**, taken from the project's
-commit history: about 115 of 213 commits, August–November 2026. The project's foundation
+BizMind is built by a small team. This page lists **my own work**, taken from the project's
+commit history: about 120 of 220 commits, August–December 2026. The project's foundation
 (core data model, first dashboards, analytics and decision modules), multi-tenancy and
-permissions, and the first CRM build were led by teammates. I've left those out, apart from
-where I built on them.
+permissions, the first CRM build, the AWS deployment and the December app-shell redesign were
+led by teammates. I've left those out, apart from where I built on them.
 
 ---
 
@@ -14,7 +14,7 @@ where I built on them.
 
 ```mermaid
 timeline
-    title My work on BizzMind (2026)
+    title My work on BizMind (2026)
     August : AI Copilot
            : Landing page (Three.js figure)
            : WhatsApp Customer 360 extension
@@ -27,6 +27,11 @@ timeline
     October : Dealer–distributor CRM, 17 milestones (DCRM-00 to DCRM-16)
             : Distributor demo business generator
     November : Field-day improvements (My day planner, discount limits, visit history)
+             : Website (Book a demo calendar, pricing editor) and the landing laptop section
+             : Page guides and the step road on quotes, orders and visit sheets
+    December : Demo access codes and password security
+             : Brand refresh (BizMind name, new mark, emerald theme)
+             : Trusted browsers at the two-step code
 ```
 
 ---
@@ -125,6 +130,35 @@ demo.
 - **Production readiness**: Docker and Compose, a production config guard, health probes,
   deployment documentation
 - **Reports, Settings and standalone Customer 360**
+
+## 8. Website, demo access and account security (November–December 2026)
+
+- **Book a demo**: a calendar of free slots worked out from the weekdays, hours and notice
+  period set in the console, safe when two visitors reach for the same slot, with each
+  booking emailed to the team and an honest "nobody was told" when no mail server is set
+- **The website in the console**: a pricing editor with discounts and launch offers, visitor
+  analytics and contact details, plus a *day at the desk* laptop section on the landing page
+- **Demo access codes**: six-digit codes made in the console that open the demo company with
+  no password. A code session can move between demo accounts, but can't change passwords,
+  two-step settings or logins
+- **Passwords**: *Forgot password?* by single-use link (only its hash stored, every session
+  ended on reset); the platform account's password taken out of the code, with only a bcrypt
+  hash kept and published passwords refused; a change-password and two-step screen for the
+  platform console
+- **Trusted browsers**: *trust this browser* at the two-step code, with the trusted browsers
+  listed under Account and signed out one at a time
+
+## 9. Brand refresh, guides and fixes (November–December 2026)
+
+- **The BizMind name and mark**: the new logo across the web app, the WhatsApp extension, the
+  mobile app and the statement PDF, the emerald theme, and the copy cleaned up across every
+  client
+- **Page guides**: *How does this page work?* on screens that would otherwise need training,
+  *What do these words mean?* for statuses, and a step road on dealer quotes, orders and visit
+  sheets saying who moves next
+- **Fixes around the live launch**: the Tally bridge script's key check, which
+  had stopped every push before it started, now proved by a test that sends the script's
+  requests through the real server routes; and Docker start-up and database initialisation
 
 ---
 

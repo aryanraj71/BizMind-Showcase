@@ -1,17 +1,17 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="BizzMind logo" width="120" />
+<img src="assets/logo.svg" alt="BizMind logo" width="112" />
 
-# BizzMind
+# BizMind
 
 ### Business decision intelligence and CRM for Indian SMEs
 
-*Tally records the business. BizzMind reads it: what changed, why it likely changed,<br/>what it means for cash, and what to do today.*
+*Tally records the business. BizMind reads it: what changed, why it likely changed,<br/>what it means for cash, and what to do today.*
 
-![Status](https://img.shields.io/badge/status-in%20active%20development-4f46e5)
-![Type](https://img.shields.io/badge/type-multi--tenant%20SaaS-0ea5e9)
-![Source](https://img.shields.io/badge/source-private%20%2F%20proprietary-64748b)
-![Repo](https://img.shields.io/badge/this%20repo-documentation%20only-f59e0b)
+![Status](https://img.shields.io/badge/status-live%20at%20bizmind.online-047857)
+![Type](https://img.shields.io/badge/type-multi--tenant%20SaaS-025b41)
+![Source](https://img.shields.io/badge/source-private%20%2F%20proprietary-475c54)
+![Repo](https://img.shields.io/badge/this%20repo-documentation%20only-b7791f)
 
 **[Overview](#overview)** · **[Problem](#the-problem)** · **[Features](#features)** · **[Screenshots](#screenshots)** · **[Architecture](#architecture)** · **[Tech stack](#tech-stack)** · **[My contributions](#my-contributions)** · **[Roadmap](#roadmap)**
 
@@ -19,39 +19,44 @@
 
 > [!IMPORTANT]
 > **This is a showcase repository.** It contains documentation, diagrams and
-> screenshots only. BizzMind's source code is proprietary and lives in a private
+> screenshots only. BizMind's source code is proprietary and lives in a private
 > repository. See the [copyright notice](#copyright-notice).
 
 <p align="center">
-  <img src="assets/screenshots/01-landing.jpg" alt="BizzMind landing page" width="100%" />
+  <img src="assets/screenshots/01-landing.jpg" alt="BizMind landing page" width="100%" />
 </p>
 
 ---
 
 ## Overview
 
-**BizzMind** (shown in the product as *BizMind*) is a multi-tenant SaaS platform for small and
-mid-sized Indian manufacturers and distributors, most of which keep their books in **Tally**.
-It reads a company's books and turns them into explained analytics, forecasts, decisions and
-day-to-day sales and collections workflows.
+**BizMind** is a multi-tenant SaaS platform for small and mid-sized Indian manufacturers and
+distributors, most of which keep their books in **Tally**. It reads a company's books and turns
+them into explained analytics, forecasts, decisions and day-to-day sales and collections
+workflows. It is **live at [bizmind.online](https://bizmind.online)**, deployed on AWS.
+
+The product was called *BizzMind* while it was being built, which is why this repository keeps
+that name. It is now **BizMind**, with a new logo and an emerald-and-gold look.
 
 The product has four parts that share one API:
 
 | Client | What it is |
 | --- | --- |
-| **Web app** | The main product: analytics, intelligence, CRM, collections and the dealer–distributor CRM, in two workspaces (*Insights* and *Sales*) |
+| **Web app** | The main product: analytics, intelligence, CRM, collections and the dealer–distributor CRM, in two workspaces (*Insights* and *Sales*) with a section-tab bar on every screen |
 | **Mobile app** | A Flutter client for Android and iOS, aimed at field salespeople; it computes nothing itself and shows what the server says |
 | **WhatsApp extension** | A Chrome extension (prototype) that shows the customer's account beside a WhatsApp Web chat |
-| **Public pages** | Pages a customer or distributor opens from a link, with no login: a statement with a UPI link, a quote to accept, an approval link |
+| **Public pages** | The website with demo booking, and pages a customer or distributor opens from a link with no login: a statement with a UPI link, a quote to accept, an approval link |
 
-BizzMind is built around a few rules:
+BizMind is built around a few rules:
 
 - **Every number comes from the database.** No figure is hard-coded in the UI.
 - **Every prediction states its method.** Forecasts carry their backtested error. Risk scores
   list their inputs. Root-cause output is phrased as *contributing factors*, never as proven
   causes.
 - **The assistant explains numbers; it never queries data.** A question selects one of a fixed
-  set of read-only analytics tools, or the assistant declines it.
+  set of read-only analytics tools, or the assistant declines it. A live language model may
+  reword an answer, but any wording that contains a number not already in the result is
+  thrown away.
 - **When something isn't built, the product says so** instead of showing placeholder numbers.
 
 ## The problem
@@ -70,7 +75,7 @@ Indian SMEs run on Tally, spreadsheets and WhatsApp:
 - **Field teams have no simple daily tool**, so managers lack visibility into visits, orders
   and follow-ups.
 
-BizzMind reads the books a company already keeps. It explains them, predicts what comes next,
+BizMind reads the books a company already keeps. It explains them, predicts what comes next,
 and runs the sales, collections and planning workflows on top.
 
 ## Features
@@ -99,7 +104,7 @@ marks what is complete and what is still in progress.
 - 13-week cash-flow view as a range, based on each customer's payment history
 - Liquidity ratios with the source of every figure
 - **Decision Center**, **What-if simulator**, tasks & alerts, outcome tracking
-- **Ask BizMind**: plain-language questions answered from an allow-list of analytics tools
+- **Ask BizMind**: plain-language questions answered from an allow-list of analytics tools, worded by a live model whose every number is checked
 
 </td>
 </tr>
@@ -144,9 +149,29 @@ marks what is complete and what is still in progress.
 - Multi-tenant: company isolation enforced in one central place on the server
 - Role-based module access and row-level data scope
 - Platform console, consented and expiring support access, audit log
-- Login attempt limits, revocable tokens, optional two-step (TOTP) sign-in
-- Consent and data rights in line with India's DPDP Act 2023
-- English and Hindi interface
+- Login attempt limits, revocable tokens, two-step (TOTP) sign-in with *trust this browser*
+- Password reset by single-use link; no password kept in the code, only hashes
+- Consent and data rights in line with India's DPDP Act 2023; English and Hindi interface
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**🌐 Website & demo**
+- Public website with pricing managed from the platform console
+- **Book a demo**: a live calendar of free slots; each booking is emailed to the team
+- **Demo access codes**: six-digit codes that open the demo company without a password
+- Visitor analytics and contact details, edited in the console
+
+</td>
+<td valign="top">
+
+**🎨 Look and feel**
+- New BizMind mark, emerald and gold palette, Poppins type
+- Workspace switch and section tabs in place of a long sidebar
+- Page transitions and count-up figures; reduced-motion respected
+- *How does this page work?* guides, and a step road on dealer quotes, orders and visit sheets
 
 </td>
 </tr>
@@ -154,7 +179,7 @@ marks what is complete and what is still in progress.
 
 ## Screenshots
 
-All screenshots use **generated demo data** for fictional companies. No real customer data is
+All screenshots use **generated demo data** for a fictional company. No real customer data is
 shown. More are in the **[screenshot gallery](docs/SCREENSHOTS.md)**.
 
 | | |
@@ -162,13 +187,14 @@ shown. More are in the **[screenshot gallery](docs/SCREENSHOTS.md)**.
 | <img src="assets/screenshots/02-overview.jpg" alt="Overview dashboard" /> | <img src="assets/screenshots/03-copilot.jpg" alt="Ask BizMind copilot" /> |
 | **Overview**: KPIs against the previous period | **Ask BizMind**: questions answered from the books |
 | <img src="assets/screenshots/04-predictions.jpg" alt="Predictive intelligence" /> | <img src="assets/screenshots/05-map-view.jpg" alt="Map View" /> |
-| **Predictive intelligence**: each method states its limits | **Map View**: where revenue comes from, region by region |
+| **Predictive intelligence**: the forecast with its backtested error | **Map View**: where revenue comes from, region by region |
 | <img src="assets/screenshots/06-pipeline.jpg" alt="Leads pipeline board" /> | <img src="assets/screenshots/07-dealer-quotes.jpg" alt="Dealer quotes" /> |
 | **Pipeline**: weighted value per stage, quiet leads flagged | **Dealer quotes**: approved by the distributor before sending |
 | <img src="assets/screenshots/08-projections.jpg" alt="Projections" /> | <img src="assets/screenshots/09-factory-plan.jpg" alt="Factory plan" /> |
-| **Projections**: each salesperson's dealers, month by month | **Factory plan**: distributors' agreed quantities, then the lock |
+| **Projections**: each salesperson's dealers, entered and missing | **Factory plan**: distributors' agreed quantities, then the lock |
 
-> 🎬 **Demo video:** *coming soon.* A walkthrough link will be added here.
+> 🎬 **See it live:** [bizmind.online](https://bizmind.online) has the website, and a demo
+> can be booked from it.
 
 ## Architecture
 
@@ -178,16 +204,16 @@ flowchart TB
         WEB["Web app<br/>React · TypeScript"]
         MOB["Mobile app<br/>Flutter"]
         EXT["Chrome extension<br/>WhatsApp Web"]
-        PUB["Public pages<br/>statement · quote · approval links"]
+        PUB["Public pages<br/>website · statement · quote · approval links"]
     end
 
     WEB & MOB & EXT & PUB -->|"HTTPS · REST /api/v1 · JWT"| API
 
-    subgraph Server["Application server (FastAPI)"]
+    subgraph Server["Application server (FastAPI) on AWS"]
         API["API layer<br/>auth · permissions · validation"]
         SVC["Business services<br/>CRM · collections · dealer CRM · planning"]
         INT["Intelligence<br/>analytics · forecasting · risk · root cause"]
-        AI["Narration layer<br/>explains computed results only"]
+        AI["Narration layer<br/>templates, or a live model whose numbers are checked"]
         JOBS["Scheduler<br/>reminders · briefs · sync · outbox"]
         API --> SVC --> INT --> AI
         JOBS --> SVC
@@ -198,7 +224,7 @@ flowchart TB
     subgraph Sources["Where the books come from"]
         DEMO["Demo data generator"]
         CSV["CSV import with dry run"]
-        TALLY["Tally (bridge push)<br/><i>in progress</i>"]
+        TALLY["Tally<br/>bridge push or direct pull"]
     end
     Sources --> SVC
 
@@ -210,52 +236,55 @@ Three design choices carry the system:
 1. **A pluggable business-data source.** Analytics never read a data source directly, so
    switching from demo data to CSV or Tally doesn't change any analytics code.
 2. **A narration layer that can't invent numbers.** It receives figures that have already been
-   computed and authorised, and only decides how to word them.
+   computed and authorised, and only decides how to word them. With a live model switched on,
+   any wording that carries a number not in the input is discarded and the template is used.
 3. **Tenant isolation in one central place.** Every query is scoped to the caller's company by
    the data layer. If the scope is missing, the request fails instead of returning another
    company's data.
 
 **[The architecture page](docs/ARCHITECTURE.md)** goes deeper, with diagrams for the request
-path, the assistant, the dealer CRM's monthly cycle and the engineering workflow.
+path, the assistant, the dealer CRM's monthly cycle, the deployment and the engineering
+workflow.
 
 ## Tech stack
 
 | Layer | Technologies |
 | --- | --- |
-| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS v4, Radix UI, React Router, TanStack Query & Virtual, React Hook Form + Zod, Recharts, D3 (geo, scales), Three.js / React Three Fiber, GSAP, Framer Motion, dnd-kit |
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS v4, Radix UI, React Router, TanStack Query & Virtual, React Hook Form + Zod, Recharts, D3 (geo, scales), Three.js / React Three Fiber, GSAP, Framer Motion, dnd-kit, Poppins |
 | **Backend** | Python 3.13, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, PyJWT, bcrypt, `cryptography`, PyOTP, httpx |
 | **Data & forecasting** | pandas, NumPy, statsmodels (Holt-Winters exponential smoothing) |
+| **Language model** | Optional, through Groq's API, for wording only; every figure is checked and the templates are the fallback |
 | **Documents** | fpdf2 + HarfBuzz text shaping (PDFs with Devanagari), Segno (UPI QR codes as SVG) |
-| **Database** | PostgreSQL (production), SQLite (development), 70+ Alembic migrations |
+| **Database** | PostgreSQL (production), SQLite (development), 152 tables, 80 Alembic migrations |
 | **Mobile** | Flutter / Dart, Riverpod, go_router, Dio, fl_chart, secure storage, speech-to-text, geolocator, optional Firebase Cloud Messaging |
 | **Browser extension** | Chrome Manifest V3 |
 | **Testing** | pytest, Vitest + Testing Library, Playwright browser smoke tests, Flutter tests |
-| **Ops** | Docker, Docker Compose, nginx, health probes, scheduled backup and restore-drill scripts |
+| **Ops** | AWS EC2, Docker Compose, nginx, Caddy (HTTPS), GitHub Actions (tests on every push and pull request; deploys by hand through OIDC), nightly backups with off-site copies on S3 |
 
 ## By the numbers
 
 <table>
 <tr>
 <td align="center"><b>600+</b><br/>API endpoints</td>
-<td align="center"><b>120+</b><br/>service modules</td>
-<td align="center"><b>70+</b><br/>database migrations</td>
-<td align="center"><b>58</b><br/>design documents</td>
+<td align="center"><b>130</b><br/>service modules</td>
+<td align="center"><b>152</b><br/>database tables</td>
+<td align="center"><b>80</b><br/>database migrations</td>
 </tr>
 <tr>
-<td align="center"><b>2,400+</b><br/>backend tests</td>
-<td align="center"><b>700+</b><br/>frontend unit tests</td>
-<td align="center"><b>200+</b><br/>browser smoke checks</td>
-<td align="center"><b>280+</b><br/>recorded design decisions</td>
+<td align="center"><b>2,650+</b><br/>backend tests</td>
+<td align="center"><b>880+</b><br/>frontend tests</td>
+<td align="center"><b>212</b><br/>Flutter tests</td>
+<td align="center"><b>288</b><br/>recorded design decisions</td>
 </tr>
 </table>
 
-<sub>Approximate figures from the private codebase, November 2026. Test counts are from the
-last full run of each suite.</sub>
+<sub>Figures from the private codebase, December 2026. Test counts are from the latest CI run
+and the test suites' own collection.</sub>
 
 ## My contributions
 
-BizzMind is built by a small team. This section covers **my own work**: about 115 of the
-project's 213 commits, from August to November 2026. **[The detailed breakdown](docs/CONTRIBUTIONS.md)**
+BizMind is built by a small team. This section covers **my own work**: about 120 of the
+project's 220 commits, from August to December 2026. **[The detailed breakdown](docs/CONTRIBUTIONS.md)**
 lists each area.
 
 - **Dealer–distributor CRM (end to end).** Seventeen milestones covering:
@@ -277,8 +306,12 @@ lists each area.
 - **Meetings and the accountant.** Meeting notes with proposed actions that a person confirms,
   pre-meeting briefs checked against the books, and Tally change-request slips that are
   verified once the books show the change.
-- **Forward-looking views.** A 13-week cash view, "usually bought together" and missed-reorder
-  cards.
+- **Website, demo access and account security** (November–December). The website's pricing
+  editor, visitor analytics and *Book a demo* calendar; six-digit demo access codes;
+  password reset by single-use link; the platform password taken out of the code; and
+  *trust this browser* at the two-step code.
+- **Brand refresh** (December). The BizMind name, the new mark across the web app, extension,
+  mobile app and statement PDF, the emerald theme, and page guides that explain each screen.
 - **Landing page.** A Three.js "thread figure" with scroll-driven animation, reduced-motion and
   no-WebGL fallbacks, and accessibility and performance checks.
 - **WhatsApp Customer 360 extension** and **production readiness**: Docker, a config guard,
@@ -292,28 +325,28 @@ written brief, a plan, quality gates and a review per milestone.
 
 ## Project status
 
-BizzMind is in **active development** and has **not yet been deployed publicly**. These parts
-are deliberately marked as unfinished:
+BizMind is **live at [bizmind.online](https://bizmind.online)**. These parts are deliberately
+marked as unfinished:
 
 | Area | Status |
 | --- | --- |
 | Web app, CRM, collections, dealer CRM, analytics, intelligence | ✅ Built and tested against generated demo data |
 | Multi-tenancy, permissions, security, audit | ✅ Built and tested |
+| Deployment | ✅ Live on AWS, with tests on every push and pull request and a manual *Deploy to production* step |
+| Ask BizMind wording | ✅ A live model words the answers on the production server; numbers are checked and the templates are the fallback |
 | CSV import and Tally bridge ingest | ✅ Built |
-| Tally live connector | 🟡 In progress: the XML parser is waiting on a recorded capture from a real Tally |
-| Mobile app (Flutter) | 🟡 Passes `flutter analyze` and its test suite; not yet built as an APK or tested on a device |
-| Docker deployment | 🟡 Dockerfiles and Compose written; images not yet built and verified |
-| Live LLM wording for the assistant | ⚪ Interface designed, not implemented. The assistant runs fully on deterministic logic |
+| Tally parser | ✅ Built and verified against a recorded capture from a real TallyPrime company |
+| Tally live sync with a customer | 🟡 First pilot on a real company's books still to come |
+| Mobile app (Flutter) | 🟡 Passes `flutter analyze` and its test suite; not yet released to app stores |
 | Hindi translations | 🟡 Machine-drafted, awaiting native-speaker review |
 | WhatsApp Business API, payment gateway, push | 🟡 Integration points exist and stay off until configured |
-| WhatsApp extension | 🟡 Prototype |
+| WhatsApp extension | 🟡 Prototype; can be pointed at the live server |
 
 ## Roadmap
 
-- **Tally live sync:** finish the parser against a real recorded capture, then run pilots on real company books
-- **First deployment:** build and verify the Docker images, set up staging, add CI for all test suites, run the PostgreSQL suite in CI
-- **Mobile release:** APK builds, testing on handsets, push notifications, a company and period selector, broader offline reading
-- **Optional LLM wording** for the assistant, behind the existing interface, with every figure in the output checked against the input
+- **Tally live sync:** run the first pilots on real company books, through the bridge or a direct connection
+- **Mobile release:** store builds, testing on handsets, push notifications, a company and period selector, broader offline reading
+- **CI depth:** run the PostgreSQL test suite and the browser smoke tests in CI as well
 - **Meeting capture:** a speech-to-text provider for recorded meetings (the integration point and per-company usage metering already exist)
 - **WhatsApp Business API** provider, alongside the browser extension
 - **Accountant (CA) console:** one view across many client companies for a chartered accountant (design written, not built)
@@ -332,5 +365,5 @@ code in an interview.
 demonstration and portfolio purposes. No permission is granted to copy, modify, redistribute,
 or commercially use the project materials.**
 
-This repository has no open-source license. "BizzMind" and "BizMind" and the associated logo,
+This repository has no open-source license. "BizMind" and "BizzMind" and the associated logo,
 screenshots and documentation are proprietary. See [COPYRIGHT.md](COPYRIGHT.md).
