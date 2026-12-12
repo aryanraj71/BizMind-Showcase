@@ -8,7 +8,7 @@ or commercially use the project materials.**
 
 - This repository is **not open source**, and no license is granted. With no license,
   default copyright law applies: you may view the materials on GitHub, nothing more.
-- The materials here (text, diagrams, screenshots, the BizMind / BizzMind name and logo) are
+- The materials here (text, diagrams, screenshots, the BizMind name and logo) are
   proprietary.
 - BizMind's **source code is not part of this repository**. It is kept in a private
   repository and is not available for use, review or redistribution.

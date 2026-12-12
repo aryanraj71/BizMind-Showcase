@@ -35,9 +35,6 @@ distributors, most of which keep their books in **Tally**. It reads a company's 
 them into explained analytics, forecasts, decisions and day-to-day sales and collections
 workflows. It is **live at [bizmind.online](https://bizmind.online)**, deployed on AWS.
 
-The product was called *BizzMind* while it was being built. It is now **BizMind**, with a new
-logo and an emerald-and-gold look.
-
 The product has four parts that share one API:
 
 | Client | What it is |
@@ -365,5 +362,5 @@ code in an interview.
 demonstration and portfolio purposes. No permission is granted to copy, modify, redistribute,
 or commercially use the project materials.**
 
-This repository has no open-source license. "BizMind" and "BizzMind" and the associated logo,
+This repository has no open-source license. The "BizMind" name and the associated logo,
 screenshots and documentation are proprietary. See [COPYRIGHT.md](COPYRIGHT.md).
